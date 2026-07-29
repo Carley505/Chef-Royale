@@ -1407,21 +1407,28 @@ header.scrolled .logo-img {
 /* 9. Adaptive Floating Action Bar (Sticky Checkout) */
 .floating-cart-bar {
   position: fixed;
-  bottom: -100px;
+  bottom: 0;
   left: 0;
   width: 100%;
-  background: rgba(30, 20, 11, 0.95);
+  background: rgba(30, 20, 11, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 2px solid var(--gold-med);
   z-index: 999;
-  padding: 1rem 1.5rem;
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
-  transition: bottom var(--transition-normal);
+  padding: 0.8rem 1.5rem;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+  transform: translateY(120%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform var(--transition-normal), opacity var(--transition-normal), visibility var(--transition-normal);
 }
 
 .floating-cart-bar.active {
-  bottom: 0;
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .cart-bar-container {
@@ -1614,6 +1621,18 @@ footer {
   .hamburger {
     display: flex;
   }
+
+  .nav-actions {
+    gap: 0.8rem;
+  }
+
+  .nav-cta {
+    white-space: nowrap;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.85rem;
+    min-height: 36px;
+    min-width: auto;
+  }
   
   .narrative-grid {
     grid-template-columns: 1fr;
@@ -1637,7 +1656,6 @@ footer {
     position: static;
     max-height: none;
     padding-right: 0;
-    padding-bottom: 0.5rem;
     gap: 0.5rem;
     border-bottom: 1px solid var(--border-subtle);
     padding-bottom: 1rem;
@@ -1676,6 +1694,36 @@ footer {
 }
 
 @media (max-width: 768px) {
+  header {
+    height: 62px;
+    display: flex;
+    align-items: center;
+    padding: 0;
+  }
+
+  header.scrolled {
+    height: 56px;
+    padding: 0;
+  }
+
+  .nav-container {
+    height: 100%;
+    width: 100%;
+    padding: 0 1rem;
+  }
+
+  .logo-img {
+    height: 38px;
+  }
+
+  header.scrolled .logo-img {
+    height: 32px;
+  }
+
+  input, select, textarea {
+    font-size: 16px !important; /* Prevents auto-zoom on iOS Safari */
+  }
+
   .badges-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -1719,55 +1767,66 @@ footer {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
-  
+
+  /* Compact Mobile Floating Cart Bar */
   .floating-cart-bar {
-    padding: 0.8rem 1rem;
+    padding: 0.65rem 0.85rem;
   }
   
   .cart-bar-container {
-    gap: 0.8rem;
+    gap: 0.5rem;
+    justify-content: space-between;
+  }
+
+  .cart-bar-info {
+    gap: 0.6rem;
+    min-width: 0;
   }
   
   .cart-summary-title {
-    font-size: 0.95rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
   }
   
   .cart-summary-sub {
-    font-size: 0.8rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 130px;
+  }
+
+  .cart-bar-action {
+    gap: 0.6rem !important;
+  }
+
+  #cartTotalPrice {
+    font-size: 0.95rem !important;
+    white-space: nowrap;
   }
   
   .btn-checkout {
-    padding: 0.6rem 1.2rem;
-    font-size: 0.9rem;
-    min-width: 100px;
-  }
-  
-  .category-scroll-container {
-    justify-content: flex-start;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+    min-width: auto;
+    white-space: nowrap;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 580px) {
+  /* On mobile phones, hide header CTA to keep top navigation bar ultra-clean and fixed height */
+  .nav-cta {
+    display: none;
+  }
+
   .gallery-grid {
     grid-template-columns: 1fr;
   }
   
-  .nav-container {
-    padding: 0.5rem 1rem;
-  }
-  
-  .logo-img {
-    height: 44px;
-  }
-  
-  header.scrolled .logo-img {
-    height: 38px;
-  }
-  
   .hero {
-    padding-top: 7rem;
+    padding-top: 6.5rem;
+    padding-bottom: 3.5rem;
+    min-height: 85vh;
   }
   
   .hero-actions {
@@ -1776,6 +1835,15 @@ footer {
   }
   
   .hero-actions .btn {
+    width: 100%;
+  }
+
+  .menu-actions-container {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .menu-actions-container .btn {
     width: 100%;
   }
 }
