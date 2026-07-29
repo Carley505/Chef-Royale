@@ -381,42 +381,150 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeBtn) renderMenu(activeBtn.dataset.category);
   }
 
-  // --- 10. UPDATE CART & FLOATING BAR ---
-  const floatingBar    = document.querySelector('.floating-cart-bar');
-  const cartBadge      = document.querySelector('.cart-badge');
-  const cartItemSub    = document.querySelector('.cart-summary-sub');
-  const cartTotalEl    = document.getElementById('cartTotalPrice');
-  const btnCheckout    = document.querySelector('.btn-checkout');
+  // --- 10. UPDATE CART & FLOATING BAR / MODAL DRAWER ---
+  const floatingBar         = document.getElementById('floatingCartBar');
+  const cartBadge           = document.getElementById('cartBadge');
+  const cartTotalPrice      = document.getElementById('cartTotalPrice');
+  const cartTotalCount      = document.getElementById('cartTotalCount');
+  const btnOpenCart         = document.getElementById('btnOpenCart');
+  const cartBarTrigger      = document.getElementById('cartBarTrigger');
+
+  const cartModalOverlay     = document.getElementById('cartModalOverlay');
+  const cartModalDrawer      = document.getElementById('cartModalDrawer');
+  const btnCloseCart        = document.getElementById('btnCloseCart');
+  const cartModalItems      = document.getElementById('cartModalItems');
+  const cartNotesInput      = document.getElementById('cartNotesInput');
+  const cartModalSubtotal   = document.getElementById('cartModalSubtotal');
+  const btnCartWhatsAppCheckout = document.getElementById('btnCartWhatsAppCheckout');
+
+  function openCartModal() {
+    if (Object.keys(cart).length === 0) return;
+    if (cartModalOverlay) cartModalOverlay.classList.add('active');
+    if (cartModalDrawer) cartModalDrawer.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCartModal() {
+    if (cartModalOverlay) cartModalOverlay.classList.remove('active');
+    if (cartModalDrawer) cartModalDrawer.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  if (btnOpenCart) btnOpenCart.addEventListener('click', openCartModal);
+  if (cartBarTrigger) cartBarTrigger.addEventListener('click', openCartModal);
+  if (btnCloseCart) btnCloseCart.addEventListener('click', closeCartModal);
+  if (cartModalOverlay) cartModalOverlay.addEventListener('click', closeCartModal);
+  if (cartNotesInput) cartNotesInput.addEventListener('input', generateWhatsAppUrl);
 
   function updateCart() {
     let totalItems = 0, totalPrice = 0;
-    const lines = [];
 
     for (const [id, qty] of Object.entries(cart)) {
       const item = menuData.find(m => m.id === id);
       if (!item) continue;
       totalItems += qty;
       totalPrice += item.price * qty;
-      lines.push(`${qty}x ${item.name}`);
     }
 
     if (totalItems > 0) {
       if (cartBadge) cartBadge.textContent = totalItems;
-      if (cartItemSub) cartItemSub.textContent = lines.join(', ');
-      if (cartTotalEl) cartTotalEl.textContent = `KES ${totalPrice.toLocaleString()}`;
-
-      let msg = `Hi Chef Royale, I'd like to place a takeaway/delivery order 🍲\n\n`;
-      for (const [id, qty] of Object.entries(cart)) {
-        const item = menuData.find(m => m.id === id);
-        if (item) msg += `• ${qty}x ${item.name} — KES ${(item.price * qty).toLocaleString()}\n`;
-      }
-      msg += `\nTotal: KES ${totalPrice.toLocaleString()}\nPlease confirm prep time and pickup/delivery details. Thank you!`;
-
-      if (btnCheckout) btnCheckout.href = `https://wa.me/254718900400?text=${encodeURIComponent(msg)}`;
+      if (cartTotalPrice) cartTotalPrice.textContent = `KES ${totalPrice.toLocaleString()}`;
+      if (cartTotalCount) cartTotalCount.textContent = `${totalItems} item${totalItems > 1 ? 's' : ''} in order`;
       if (floatingBar) floatingBar.classList.add('active');
+      renderCartModalItems();
+      generateWhatsAppUrl();
     } else {
       if (floatingBar) floatingBar.classList.remove('active');
+      closeCartModal();
     }
+  }
+
+  function renderCartModalItems() {
+    if (!cartModalItems) return;
+    cartModalItems.innerHTML = '';
+
+    for (const [id, qty] of Object.entries(cart)) {
+      const item = menuData.find(m => m.id === id);
+      if (!item) continue;
+
+      const itemRow = document.createElement('div');
+      itemRow.className = 'cart-modal-item-row';
+      itemRow.innerHTML = `
+        <div class="cart-item-details">
+          <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+          <div class="cart-item-info">
+            <span class="cart-item-name">${item.name}</span>
+            <span class="cart-item-unit-price">KES ${item.price.toLocaleString()} each</span>
+          </div>
+        </div>
+        <div class="cart-item-actions">
+          <div class="qty-control">
+            <button class="qty-btn modal-dec-btn" data-id="${item.id}" aria-label="Decrease quantity">—</button>
+            <span class="qty-val">${qty}</span>
+            <button class="qty-btn modal-inc-btn" data-id="${item.id}" aria-label="Increase quantity">+</button>
+          </div>
+          <span class="cart-item-subtotal">KES ${(item.price * qty).toLocaleString()}</span>
+          <button class="btn-remove-item" data-id="${item.id}" aria-label="Remove item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          </button>
+        </div>
+      `;
+      cartModalItems.appendChild(itemRow);
+    }
+
+    // Attach events inside modal
+    cartModalItems.querySelectorAll('.modal-inc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cart[btn.dataset.id] = (cart[btn.dataset.id] || 0) + 1;
+        updateCart();
+        reRenderActiveCategory();
+      });
+    });
+
+    cartModalItems.querySelectorAll('.modal-dec-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (cart[btn.dataset.id] > 1) {
+          cart[btn.dataset.id]--;
+        } else {
+          delete cart[btn.dataset.id];
+        }
+        updateCart();
+        reRenderActiveCategory();
+      });
+    });
+
+    cartModalItems.querySelectorAll('.btn-remove-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        delete cart[btn.dataset.id];
+        updateCart();
+        reRenderActiveCategory();
+      });
+    });
+  }
+
+  function generateWhatsAppUrl() {
+    let totalItems = 0, totalPrice = 0;
+    let msg = `Hi Chef Royale, I'd like to place a takeaway/delivery order 🍲\n\n`;
+
+    for (const [id, qty] of Object.entries(cart)) {
+      const item = menuData.find(m => m.id === id);
+      if (!item) continue;
+      totalItems += qty;
+      totalPrice += item.price * qty;
+      msg += `• ${qty}x ${item.name} — KES ${(item.price * qty).toLocaleString()}\n`;
+    }
+
+    msg += `\n*Total Amount: KES ${totalPrice.toLocaleString()}*`;
+
+    const notes = cartNotesInput ? cartNotesInput.value.trim() : '';
+    if (notes) {
+      msg += `\n\n*Special Instructions:* ${notes}`;
+    }
+
+    msg += `\n\nPlease confirm prep time and pickup/delivery details. Thank you!`;
+
+    if (cartModalSubtotal) cartModalSubtotal.textContent = `KES ${totalPrice.toLocaleString()}`;
+    if (btnCartWhatsAppCheckout) btnCartWhatsAppCheckout.href = `https://wa.me/254718900400?text=${encodeURIComponent(msg)}`;
   }
 
   // --- 11. GALLERY & LIGHTBOX ---
