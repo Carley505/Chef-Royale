@@ -439,6 +439,44 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // --- 7B. BUILD FILTER CHIPS ---
+  const menuFilterChips = document.getElementById('menuFilterChips');
+  const filterChipsData = [
+    { id: 'all', label: 'All Categories', emoji: '✨', targetCat: 'english-breakfast' },
+    { id: 'breakfast', label: 'Breakfast', emoji: '🍳', targetCat: 'english-breakfast' },
+    { id: 'burgers-pizza', label: 'Burgers & Pizza', emoji: '🍕', targetCat: 'burgers' },
+    { id: 'rice-coastal', label: 'Rice & Coastal', emoji: '🍚', targetCat: 'rice' },
+    { id: 'curries-seafood', label: 'Curries & Seafood', emoji: '🦐', targetCat: 'curries' },
+    { id: 'mains', label: 'Mains & Grills', emoji: '🍽️', targetCat: 'mains' },
+    { id: 'veg', label: 'Vegetarian', emoji: '🥦', targetCat: 'vegetarian' },
+    { id: 'desserts', label: 'Desserts & Cakes', emoji: '🍰', targetCat: 'desserts' },
+    { id: 'beverages', label: 'Beverages', emoji: '☕', targetCat: 'beverages' },
+    { id: 'kids', label: 'Kids Menu', emoji: '👦', targetCat: 'kids' },
+  ];
+
+  if (menuFilterChips) {
+    filterChipsData.forEach((chip, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'filter-chip' + (idx === 0 ? ' active' : '');
+      btn.setAttribute('data-target', chip.targetCat);
+      btn.innerHTML = `<span>${chip.emoji}</span> ${chip.label}`;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Activate target category in sidebar
+        const catBtn = document.querySelector(`.menu-cat-btn[data-category="${chip.targetCat}"]`);
+        if (catBtn) {
+          document.querySelectorAll('.menu-cat-btn').forEach(b => b.classList.remove('active'));
+          catBtn.classList.add('active');
+          catBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+        renderMenu(chip.targetCat);
+      });
+      menuFilterChips.appendChild(btn);
+    });
+  }
+
   function renderCartModalItems() {
     if (!cartModalItems) return;
     cartModalItems.innerHTML = '';
@@ -450,23 +488,26 @@ document.addEventListener('DOMContentLoaded', () => {
       const itemRow = document.createElement('div');
       itemRow.className = 'cart-modal-item-row';
       itemRow.innerHTML = `
-        <div class="cart-item-details">
+        <div class="cart-item-top-row">
           <img src="${item.image}" alt="${item.name}" class="cart-item-img">
-          <div class="cart-item-info">
+          <div class="cart-item-title-box">
             <span class="cart-item-name">${item.name}</span>
             <span class="cart-item-unit-price">KES ${item.price.toLocaleString()} each</span>
           </div>
+          <button class="btn-remove-item" data-id="${item.id}" aria-label="Remove item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          </button>
         </div>
-        <div class="cart-item-actions">
+        <div class="cart-item-bottom-row">
           <div class="qty-control">
             <button class="qty-btn modal-dec-btn" data-id="${item.id}" aria-label="Decrease quantity">—</button>
             <span class="qty-val">${qty}</span>
             <button class="qty-btn modal-inc-btn" data-id="${item.id}" aria-label="Increase quantity">+</button>
           </div>
-          <span class="cart-item-subtotal">KES ${(item.price * qty).toLocaleString()}</span>
-          <button class="btn-remove-item" data-id="${item.id}" aria-label="Remove item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-          </button>
+          <div class="cart-item-price-tag">
+            <span class="cart-item-subtotal-label">Subtotal:</span>
+            <span class="cart-item-subtotal">KES ${(item.price * qty).toLocaleString()}</span>
+          </div>
         </div>
       `;
       cartModalItems.appendChild(itemRow);
