@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+
   <!-- Primary SEO Tags -->
-  <title>Chef Royale Caterers | Luxury Event Catering & Restaurant | Mombasa</title>
+  <title>Chef Royale Caterers | Luxury Event Catering &amp; Restaurant | Mombasa</title>
   <meta name="description" content="Chef Royale Caterers (Est. 2016) offers premium event catering, wedding planning, private VIP rooms, and dine-in Coastal cuisine in Kizingo, Mombasa.">
   <meta name="keywords" content="Chef Royale, Mombasa catering, luxury catering Kenya, Kizingo restaurant, Biriani Mombasa, private VIP dining Mombasa, wedding caterers Mombasa">
-  
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chefroyale.pages.dev/">
-  <meta property="og:title" content="Chef Royale Caterers | Luxury Hospitality & Events">
+  <meta property="og:title" content="Chef Royale Caterers | Luxury Hospitality &amp; Events">
   <meta property="og:description" content="Established luxury event catering, private VIP room bookings, and delivery in Kizingo, Mombasa.">
   <meta property="og:image" content="https://chefroyale.pages.dev/assets/images/og-sharing.jpg">
 
@@ -24,29 +24,37 @@
 </head>
 <body>
 
+  <!-- Royal Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- Sticky Header Navigation -->
-  <header>
+  <header id="siteHeader">
     <div class="nav-container">
-      <a href="#" class="logo-link" id="navLogo">
+      <a href="#home" class="logo-link" id="navLogo" aria-label="Chef Royale Caterers Home">
         <img src="assets/images/logo.svg" alt="Chef Royale Caterers Logo" class="logo-img">
       </a>
-      
+
       <!-- Desktop Navigation Menu -->
       <nav aria-label="Main Navigation">
         <ul class="nav-menu">
-          <li><a href="#" class="nav-link">Home</a></li>
-          <li><a href="#about" class="nav-link">About Us</a></li>
-          <li><a href="#catering" class="nav-link">Events & Catering</a></li>
-          <li><a href="#restaurant" class="nav-link">Restaurant</a></li>
-          <li><a href="#menu-section" class="nav-link">Our Menu</a></li>
-          <li><a href="#find-us" class="nav-link">Find Us</a></li>
+          <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-section="about">About Us</a></li>
+          <li><a href="#catering" class="nav-link" data-section="catering">Events &amp; Catering</a></li>
+          <li><a href="#restaurant" class="nav-link" data-section="restaurant">Our Menu</a></li>
+          <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
+          <li><a href="#find-us" class="nav-link" data-section="find-us">Find Us</a></li>
         </ul>
       </nav>
-      
+
       <!-- Nav CTAs -->
       <div class="nav-actions">
-        <a href="#catering" class="btn btn-primary nav-cta" id="btnHeaderBook">Book Now</a>
-        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <button type="button" class="header-cart-btn" id="headerCartBtn" aria-label="Open your order">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span class="header-cart-label">Order</span>
+          <span class="header-cart-count" id="headerCartCount">0</span>
+        </button>
+        <a href="#catering" class="btn btn-primary nav-cta" id="btnHeaderBook">Book Event</a>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer">
           <span></span>
           <span></span>
           <span></span>
@@ -57,49 +65,142 @@
 
   <!-- Mobile Side Drawer -->
   <div class="mobile-nav-overlay" id="mobileOverlay"></div>
-  <div class="mobile-nav-drawer" id="mobileDrawer">
+  <aside class="mobile-nav-drawer" id="mobileDrawer" aria-label="Mobile Navigation Drawer" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <span class="mobile-drawer-brand">Chef Royale</span>
+      <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close navigation menu">&times;</button>
+    </div>
     <nav aria-label="Mobile Navigation">
       <ul class="nav-menu">
-        <li><a href="#" class="nav-link">Home</a></li>
+        <li><a href="#home" class="nav-link">Home</a></li>
         <li><a href="#about" class="nav-link">About Us</a></li>
-        <li><a href="#catering" class="nav-link">Events & Catering</a></li>
-        <li><a href="#restaurant" class="nav-link">Restaurant</a></li>
-        <li><a href="#menu-section" class="nav-link">Our Menu</a></li>
+        <li><a href="#catering" class="nav-link">Events &amp; Catering</a></li>
+        <li><a href="#restaurant" class="nav-link">Our Menu</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
         <li><a href="#find-us" class="nav-link">Find Us</a></li>
       </ul>
     </nav>
-    <a href="#catering" class="btn btn-primary" style="width: 100%;">Book Now</a>
-  </div>
+    <div class="mobile-drawer-actions">
+      <a href="#menu-section" class="btn btn-secondary" style="width: 100%;">Explore Menu</a>
+      <a href="#catering" class="btn btn-primary" style="width: 100%;">Book an Event</a>
+      <div class="mobile-drawer-meta">
+        <span>Open Daily: 8:00 AM – 10:00 PM</span>
+        <a href="tel:+254722736345">+254 722 736 345</a>
+      </div>
+    </div>
+  </aside>
 
   <!-- Hero Section -->
   <section class="hero" id="home">
-    <div class="hero-overlay"></div>
+    <div class="hero-bg-layer" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-content">
-      <div class="badge-est">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-award"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
-        <span>Established 2016</span>
+      <div class="hero-badges-row">
+        <div class="badge-est badge-est-hero">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+          <span>Established 2016 • Mombasa</span>
+        </div>
+        <div class="kitchen-status-pill" id="kitchenStatusBadge" aria-live="polite">
+          <span class="status-dot"></span>
+          <span class="status-text">Open Daily • 8:00 AM – 10:00 PM</span>
+        </div>
       </div>
+
       <h1 class="hero-title">Where Every Occasion Feels Like <span>Royalty</span></h1>
-      <p class="hero-subtitle">Mombasa’s premier luxury catering and warm Kizingo hospitality, crafting event visions into culinary reality.</p>
+      <p class="hero-subtitle">Mombasa’s premier luxury catering and warm Kizingo hospitality, crafting event visions into unforgettable culinary reality.</p>
+
       <div class="hero-actions">
-        <a href="https://wa.me/254722736345?text=Hi%20Chef%20Royale%2C%20I'd%20like%20to%20inquire%20about%20booking%20catering/events%20services%20%F0%9F%91%91" target="_blank" class="btn btn-primary" id="heroBookCatering">Book Event Catering</a>
-        <a href="#menu-section" class="btn btn-secondary" id="heroViewMenu">View Interactive Menu</a>
+        <a href="#catering" class="btn btn-primary" id="heroBookCatering">Plan &amp; Book Event</a>
+        <a href="#menu-section" class="btn btn-secondary" id="heroViewMenu">Explore Interactive Menu</a>
+      </div>
+
+      <!-- Quick Interactive Shortcuts -->
+      <div class="hero-quick-links" aria-label="Quick experiences">
+        <button type="button" class="hero-pill-btn" data-jump-cat="rice">
+          <span>🍚</span> Swahili Biriani &amp; Rice
+        </button>
+        <button type="button" class="hero-pill-btn" data-jump-cat="swahili-breakfast">
+          <span>🥘</span> Swahili Breakfast
+        </button>
+        <button type="button" class="hero-pill-btn" data-select-space="VIP Dining Room">
+          <span>🥂</span> VIP Room (10–15)
+        </button>
+        <a href="https://wa.me/254722736345?text=Hi%20Chef%20Royale%2C%20I'd%20like%20to%20inquire%20about%20booking%20catering/events%20services%20%F0%9F%91%91" target="_blank" rel="noopener noreferrer" class="hero-pill-btn hero-pill-whatsapp">
+          <span>💬</span> WhatsApp Concierge
+        </a>
+      </div>
+
+      <!-- Hero Stats Strip -->
+      <div class="hero-stats-strip">
+        <div class="hero-stat-item">
+          <strong class="hero-stat-num">2016</strong>
+          <span class="hero-stat-label">Kizingo Heritage</span>
+        </div>
+        <div class="hero-stat-item">
+          <strong class="hero-stat-num">130+</strong>
+          <span class="hero-stat-label">Curated Dishes</span>
+        </div>
+        <div class="hero-stat-item">
+          <strong class="hero-stat-num">15–30m</strong>
+          <span class="hero-stat-label">Fresh Kitchen Prep</span>
+        </div>
+        <div class="hero-stat-item">
+          <strong class="hero-stat-num">10–400+</strong>
+          <span class="hero-stat-label">Private &amp; Banquet Events</span>
+        </div>
       </div>
     </div>
+
+    <a href="#about" class="hero-scroll-cue" aria-label="Scroll to Our Story">
+      <span>Discover</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </a>
   </section>
 
   <!-- Narrative & Trust Badges Section -->
-  <section class="narrative" id="about">
+  <section class="narrative reveal-section" id="about">
     <div class="narrative-grid">
       <div class="narrative-content">
         <div class="badge-est">Our Story</div>
-        <h2 class="narrative-title" style="text-align: left; padding: 0; margin-bottom: 1.5rem; font-family: 'Playfair Display', serif;">A Legacy of Exquisite Taste in Mombasa</h2>
+        <h2 class="narrative-title" style="text-align: left; padding: 0; margin-bottom: 1.2rem; font-family: 'Playfair Display', serif;">A Legacy of Exquisite Taste in Mombasa</h2>
         <p class="narrative-text">A hidden gem in the heart of Mombasa — Chef Royale began in 2016 as a boutique event catering specialist and has grown into a landmark name in Coastal hospitality. From our venue on Sajjad Rashid Road, Kizingo, we provide an all-inclusive dining and celebration experience.</p>
-        <p class="narrative-text">We combine culinary precision with flawless coordination — serving authentic Swahili breakfasts, coastal rice dishes, gourmet burgers, pizzas, pastas, curries, seafood, and decadent desserts, all from our warm Kizingo kitchen.</p>
-        <a href="#catering" class="btn btn-secondary narrative-cta">Explore Event Services</a>
+
+        <!-- Interactive Heritage Pillars -->
+        <div class="story-pillars" role="tablist" aria-label="Chef Royale Pillars">
+          <button type="button" class="story-pillar-tab active" role="tab" aria-selected="true" data-pillar="coastal">
+            Coastal Heritage
+          </button>
+          <button type="button" class="story-pillar-tab" role="tab" aria-selected="false" data-pillar="catering">
+            Royal Catering
+          </button>
+          <button type="button" class="story-pillar-tab" role="tab" aria-selected="false" data-pillar="venues">
+            Private Hospitality
+          </button>
+        </div>
+
+        <div class="story-pillar-panel" id="storyPillarPanel" aria-live="polite">
+          <p class="narrative-text story-pillar-copy" id="storyPillarCopy">
+            We combine culinary precision with coastal warmth — slow-simmering authentic Swahili Biriani, crafting fresh Swahili breakfasts, gourmet burgers, wood-baked pizzas, pastas, coastal curries, seafood, and decadent desserts every day.
+          </p>
+          <div class="story-pillar-highlights" id="storyPillarHighlights">
+            <span>Authentic Swahili &amp; Coastal Spices</span>
+            <span>Freshly Prepared Daily (8 AM – 10 PM)</span>
+          </div>
+        </div>
+
+        <div class="narrative-actions">
+          <a href="#catering" class="btn btn-secondary narrative-cta">Explore Event Services</a>
+          <a href="#menu-section" class="btn btn-primary narrative-cta">Browse 130+ Dishes</a>
+        </div>
       </div>
+
       <div class="narrative-decor">
+        <img src="assets/images/gallery-2.jpg" alt="Signature Coastal Biryani at Chef Royale" class="narrative-decor-img" id="storyShowcaseImg">
         <div class="narrative-decor-overlay"></div>
+        <div class="narrative-decor-caption" id="storyShowcaseCaption">
+          <span class="caption-tag">Signature Craft</span>
+          <strong>Authentic Coastal Biriani &amp; Spice Tradition</strong>
+        </div>
       </div>
     </div>
 
@@ -107,132 +208,208 @@
     <div class="badges-grid">
       <div class="badge-card">
         <div class="badge-icon">
-          <!-- Calendar Icon -->
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
         </div>
         <h3 class="badge-title">Established 2016</h3>
-        <p class="badge-desc">Serving Mombasa and the Coast with premium hospitality for over a decade.</p>
+        <p class="badge-desc">Serving Mombasa and the Coast with elevated hospitality, unforgettable flavor, and trusted reliability.</p>
       </div>
 
       <div class="badge-card">
         <div class="badge-icon">
-          <!-- Award Icon -->
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
         </div>
         <h3 class="badge-title">Full-Service Management</h3>
-        <p class="badge-desc">Providing venue coordination, service staff, custom menu design, and themed styling.</p>
+        <p class="badge-desc">Providing venue coordination, uniformed service staff, custom menu design, gold cutlery, and themed styling.</p>
       </div>
 
       <div class="badge-card">
         <div class="badge-icon">
-          <!-- Map Pin Icon -->
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
         </div>
         <h3 class="badge-title">Private Dining Spaces</h3>
-        <p class="badge-desc">Dedicated VIP and celebration spaces in our beautiful Kizingo venue.</p>
+        <p class="badge-desc">Dedicated 1st-floor VIP and 2nd-floor celebration rooms with private guest parking in Kizingo.</p>
       </div>
     </div>
   </section>
 
   <!-- Events & Catering Section -->
-  <section class="catering" id="catering">
+  <section class="catering reveal-section" id="catering">
     <div class="catering-container">
-      <h2>Events & Full-Service Catering</h2>
-      
+      <h2>Events &amp; Full-Service Catering</h2>
+      <p class="section-lead">Choose a venue or event style below to tailor your bespoke catering quote in seconds.</p>
+
       <div class="catering-grid">
         <div class="catering-details">
-          
-          <!-- Packages Info -->
+
+          <!-- Packages Info with Interactive Event Style Presets -->
           <div class="catering-packages">
-            <h3 class="catering-subheading">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
-              What Our Catering Packages Include
-            </h3>
+            <div class="catering-packages-head">
+              <h3 class="catering-subheading">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                What Our Catering Packages Include
+              </h3>
+              <span class="catering-pill-badge">All-Inclusive</span>
+            </div>
             <ul class="package-list">
-              <li>Custom gourmet menu design tailored to your guests</li>
+              <li>Custom gourmet menu design tailored to your guests &amp; occasion</li>
               <li>Exquisite gold-brushed cutlery and themed dining settings</li>
               <li>Elegant white and gold tables, chairs, linens, and floral arrangements</li>
-              <li>Professional, uniformed waiters and banquet managers</li>
-              <li>Complete setup, layout styling, and post-event cleanup</li>
+              <li>Professional, uniformed waiters and dedicated banquet managers</li>
+              <li>Complete setup, layout styling, and seamless post-event cleanup</li>
             </ul>
+
+            <!-- Interactive Catering Inspiration Tabs -->
+            <div class="package-presets">
+              <span class="package-presets-label">Explore Popular Event Setups (click to pre-fill inquiry):</span>
+              <div class="package-preset-tabs" id="packagePresetTabs">
+                <button type="button" class="preset-btn active" data-preset="wedding">Wedding Feast</button>
+                <button type="button" class="preset-btn" data-preset="corporate">Corporate VIP</button>
+                <button type="button" class="preset-btn" data-preset="shower">Showers &amp; Birthdays</button>
+              </div>
+              <div class="preset-detail-card" id="presetDetailCard">
+                <div class="preset-detail-text">
+                  <strong id="presetTitle">Royal Wedding &amp; Reception Buffet</strong>
+                  <p id="presetDesc">Signature Swahili Biriani, coastal grills, pastry dessert boards, gold chafing stations &amp; full floral styling.</p>
+                </div>
+                <button type="button" class="btn-apply-preset" id="btnApplyPreset">Use Setup</button>
+              </div>
+            </div>
           </div>
 
-          <!-- Event Spaces Details -->
+          <!-- Interactive Event Spaces Selector -->
           <div class="catering-spaces">
-            
+
             <!-- VIP Room -->
-            <div class="space-card">
+            <button type="button" class="space-card space-card-interactive" data-space="VIP Dining Room" data-guests="12" data-occasion="Private Dinner Meeting">
               <img src="assets/images/gallery-4.jpg" alt="VIP Private Room" class="space-img">
               <div class="space-info">
-                <h3 class="space-title">VIP Dining Room</h3>
+                <div class="space-card-top">
+                  <h3 class="space-title">VIP Dining Room</h3>
+                  <span class="space-select-pill">Select</span>
+                </div>
                 <span class="space-capacity">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                   Capacity: 10 – 15 guests
                 </span>
-                <p class="space-desc">Located on the 1st floor, perfect for corporate lunches, intimate family dinners, and board meetings.</p>
+                <p class="space-desc">Located on the 1st floor, perfect for corporate lunches, intimate family dinners, and executive meetings.</p>
               </div>
-            </div>
+            </button>
 
             <!-- Party Room -->
-            <div class="space-card">
+            <button type="button" class="space-card space-card-interactive" data-space="Celebration Party Room" data-guests="35" data-occasion="Baby / Bridal Shower">
               <img src="assets/images/gallery-1.jpg" alt="Celebration Party Room" class="space-img">
               <div class="space-info">
-                <h3 class="space-title">Celebration Party Room</h3>
+                <div class="space-card-top">
+                  <h3 class="space-title">Celebration Party Room</h3>
+                  <span class="space-select-pill">Select</span>
+                </div>
                 <span class="space-capacity">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                   Capacity: 30 – 40 guests
                 </span>
-                <p class="space-desc">Located on the 2nd floor, designed for baby showers, birthday celebrations, and bridal parties.</p>
+                <p class="space-desc">Located on the 2nd floor, designed for baby showers, milestone birthdays, and bridal parties.</p>
               </div>
-            </div>
+            </button>
 
             <!-- Hall Partnership -->
-            <div class="space-card hall-partnership">
+            <div class="space-card hall-partnership space-card-interactive" data-space="Afraah Banquet Hall" data-guests="150" data-occasion="Wedding Reception" role="button" tabindex="0">
               <div class="hall-text">
-                <h4>Afraah Banquet Hall Partnership</h4>
-                <p>Host larger, grandeur events at Mombasa's premier outdoor venue. We coordinate full styling and setup.</p>
+                <div class="hall-badge-line">
+                  <h4>Afraah Banquet Hall Partnership</h4>
+                  <span class="hall-capacity-chip">80 – 400+ guests</span>
+                </div>
+                <p>Host larger, grandeur events at Mombasa's premier outdoor venue. We coordinate full styling, buffet setup, and staffing.</p>
               </div>
-              <a href="https://wa.me/254722736345?text=Hi%20Chef%20Royale%2C%20I'd%20like%20to%20inquire%20about%20booking%20an%20event%20at%20Afraah%20Banquet%20Hall%20%F0%9F%91%91" target="_blank" class="btn btn-primary btn-checkout" style="min-width: 140px; font-size: 0.9rem;">Inquire Hall</a>
+              <a href="https://wa.me/254722736345?text=Hi%20Chef%20Royale%2C%20I'd%20like%20to%20inquire%20about%20booking%20an%20event%20at%20Afraah%20Banquet%20Hall%20%F0%9F%91%91" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-checkout hall-wa-link" style="min-width: 140px; font-size: 0.9rem;">Inquire Hall</a>
             </div>
 
           </div>
         </div>
 
-        <!-- Event Form Container -->
+        <!-- Interactive Event Planner & Enquiry Form -->
         <div class="catering-form-container" id="cateringForm">
-          <h3 class="form-title">Catering Enquiry</h3>
-          <p class="form-subtitle">Fill in details to instantly format your booking request for our WhatsApp event manager.</p>
-          
+          <div class="form-header-row">
+            <div>
+              <h3 class="form-title">Royal Event Planner</h3>
+              <p class="form-subtitle">Configure your celebration and send an instant brief to our WhatsApp event manager.</p>
+            </div>
+          </div>
+
           <form id="eventInquiryForm">
             <div class="form-group">
               <label for="eventName" class="form-label">Full Name</label>
               <input type="text" id="eventName" class="form-control" placeholder="e.g. Zainab Ahmed" required>
             </div>
-            
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="eventOccasion" class="form-label">Occasion Type</label>
+                <select id="eventOccasion" class="form-control" required>
+                  <option value="" disabled selected>Select Occasion</option>
+                  <option value="Wedding Reception">Wedding / Anniversary</option>
+                  <option value="Corporate Catering">Corporate Function</option>
+                  <option value="Baby / Bridal Shower">Baby / Bridal Shower</option>
+                  <option value="Private Dinner Meeting">Private VIP Room Dinner</option>
+                  <option value="Birthday Party">Birthday Celebration</option>
+                  <option value="Other Celebrations">Other Celebration</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="eventDate" class="form-label">Preferred Date</label>
+                <input type="date" id="eventDate" class="form-control" required>
+              </div>
+            </div>
+
             <div class="form-group">
-              <label for="eventOccasion" class="form-label">Occasion Type</label>
-              <select id="eventOccasion" class="form-control" required>
-                <option value="" disabled selected>Select Occasion</option>
-                <option value="Wedding Reception">Wedding / Anniversary</option>
-                <option value="Corporate Catering">Corporate Function</option>
-                <option value="Baby / Bridal Shower">Baby / Bridal Shower</option>
-                <option value="Private Dinner Meeting">Private VIP Room Dinner</option>
-                <option value="Birthday Party">Birthday Celebration</option>
-                <option value="Other Celebrations">Other Celebration</option>
+              <label for="eventVenue" class="form-label">Venue Preference</label>
+              <select id="eventVenue" class="form-control">
+                <option value="Auto-Match Best Venue">Recommend Best Venue for Guest Count</option>
+                <option value="VIP Dining Room">VIP Dining Room (1st Floor • 10–15 guests)</option>
+                <option value="Celebration Party Room">Celebration Party Room (2nd Floor • 30–40 guests)</option>
+                <option value="Afraah Banquet Hall">Afraah Banquet Hall Partnership (80–400+ guests)</option>
+                <option value="Off-site Private Venue">Off-site Private Venue / Home in Mombasa</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="eventGuests" class="form-label">Estimated Guest Count</label>
-              <input type="number" id="eventGuests" class="form-control" min="10" placeholder="e.g. 50" required>
+              <div class="guest-label-row">
+                <label for="eventGuests" class="form-label">Estimated Guests</label>
+                <span class="guest-count-pill" id="guestCountDisplay">50 guests</span>
+              </div>
+              <div class="guest-inputs-combo">
+                <input type="range" id="eventGuestsSlider" class="guest-slider" min="10" max="400" step="5" value="50" aria-label="Estimated guests slider">
+                <input type="number" id="eventGuests" class="form-control guest-number-input" min="10" max="2000" value="50" placeholder="50" required>
+              </div>
+              <div class="venue-recommendation-box" id="venueRecommendation" aria-live="polite">
+                ✨ Recommended: <strong>Afraah Banquet Hall</strong> or <strong>Full Off-Site Catering</strong>
+              </div>
             </div>
 
+            <!-- Interactive Catering Style Add-On Chips -->
             <div class="form-group">
-              <label for="eventDate" class="form-label">Preferred Date</label>
-              <input type="date" id="eventDate" class="form-control" required>
+              <span class="form-label">Preferred Catering Elements (Optional)</span>
+              <div class="catering-addon-chips" id="cateringAddonChips">
+                <button type="button" class="addon-chip" data-addon="Swahili Coastal Feast">Swahili Feast</button>
+                <button type="button" class="addon-chip" data-addon="BBQ & Live Grill">BBQ &amp; Grill</button>
+                <button type="button" class="addon-chip" data-addon="Gold Tableware & Floral">Gold Decor &amp; Florals</button>
+                <button type="button" class="addon-chip" data-addon="Dessert & Cake Board">Dessert Board</button>
+                <button type="button" class="addon-chip" data-addon="Uniformed Service Staff">Waiters &amp; Setup</button>
+              </div>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-form" id="btnSubmitEnquiry">Generate WhatsApp Inquiry</button>
+            <!-- Live Preview Box -->
+            <div class="inquiry-preview-box">
+              <div class="inquiry-preview-head">
+                <span>Live WhatsApp Brief Preview</span>
+                <button type="button" class="btn-copy-inline" id="btnCopyEnquiry" title="Copy brief to clipboard">Copy Brief</button>
+              </div>
+              <pre class="inquiry-preview-text" id="eventMessagePreview"></pre>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-form" id="btnSubmitEnquiry">
+              Send WhatsApp Enquiry
+            </button>
           </form>
         </div>
 
@@ -240,12 +417,45 @@
     </div>
   </section>
 
-  <!-- Restaurant & Takeaway Preview Section -->
-  <section class="restaurant" id="restaurant">
+  <!-- Restaurant & Takeaway Menu Section -->
+  <section class="restaurant reveal-section" id="restaurant">
     <div class="restaurant-intro">
       <div class="badge-est">Kizingo Dine-in • Takeaway • Delivery</div>
       <h2 id="menu-section">Full Chef Royale Menu</h2>
-    <!-- Quick Filter Chips -->
+      <p>Customize dishes, pick portion sizes or sauces, search across 130+ creations, and send your order straight to our kitchen via WhatsApp.</p>
+    </div>
+
+    <!-- Chef's Signature Spotlight Strip -->
+    <div class="signature-spotlight" aria-label="Chef's Signature Dishes">
+      <div class="spotlight-header">
+        <div>
+          <span class="spotlight-eyebrow">Curated Favorites</span>
+          <h3 class="spotlight-title">Chef’s Signature Highlights</h3>
+        </div>
+        <span class="spotlight-hint">Click any dish to customize or add instantly</span>
+      </div>
+      <div class="spotlight-track" id="signatureSpotlightGrid"></div>
+    </div>
+
+    <!-- Interactive Search & Attribute Filter Toolbar -->
+    <div class="menu-toolbar">
+      <div class="menu-search-box">
+        <svg class="menu-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" id="menuSearchInput" class="menu-search-input" placeholder="Search dishes, ingredients, or cravings (e.g. Biriani, Prawns, Lotus, Samosa)..." aria-label="Search full menu">
+        <button type="button" class="menu-search-clear" id="menuSearchClear" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="menu-attribute-filters" id="menuAttributeFilters" role="group" aria-label="Filter dishes by preference">
+        <button type="button" class="attr-pill active" data-attr="all">All Dishes</button>
+        <button type="button" class="attr-pill" data-attr="signature">⭐ Chef’s Picks</button>
+        <button type="button" class="attr-pill" data-attr="spicy">🌶️ Spicy</button>
+        <button type="button" class="attr-pill" data-attr="veg">🥦 Vegetarian</button>
+        <button type="button" class="attr-pill" data-attr="under500">⚡ Under KES 500</button>
+        <button type="button" class="attr-pill" data-attr="customizable">✨ Customizable</button>
+      </div>
+    </div>
+
+    <!-- Quick Category Group Filter Chips -->
     <div class="menu-filter-chips-container" id="menuFilterChips" aria-label="Quick Category Filters"></div>
 
     <!-- Full Selectable Menu: Sidebar + Items Grid -->
@@ -256,7 +466,7 @@
       <!-- Menu Content -->
       <div class="menu-content">
         <div class="menu-category-header" id="menuCategoryHeader"></div>
-        <div class="menu-grid" id="menuGrid"></div>
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
       </div>
     </div>
 
@@ -268,44 +478,94 @@
   </section>
 
   <!-- Gallery Grid & Lightbox Section -->
-  <section class="gallery-section" id="gallery">
+  <section class="gallery-section reveal-section" id="gallery">
     <div class="gallery-container">
       <h2>Moments of Royal Splendor</h2>
-      
-      <div class="gallery-grid">
+
+      <div class="gallery-filters" role="group" aria-label="Filter gallery items">
+        <button type="button" class="gallery-filter-btn active" data-gallery-filter="all">All Moments</button>
+        <button type="button" class="gallery-filter-btn" data-gallery-filter="events">Events &amp; Venues</button>
+        <button type="button" class="gallery-filter-btn" data-gallery-filter="culinary">Culinary Creations</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
         <!-- Gallery Item 1 -->
-        <div class="gallery-item" data-src="assets/images/gallery-1.jpg" data-title="Weddings & Anniversaries" data-desc="Stunning golden-theme tablescapes and premium floral arrangements for corporate and private weddings in Mombasa.">
-          <img src="assets/images/gallery-1.jpg" alt="Wedding buffet styling">
+        <div class="gallery-item" tabindex="0" role="button" data-category="events" data-action="catering" data-src="assets/images/gallery-1.jpg" data-title="Weddings &amp; Anniversaries" data-desc="Stunning golden-theme tablescapes and premium floral arrangements for corporate and private weddings in Mombasa.">
+          <img src="assets/images/gallery-1.jpg" alt="Wedding buffet styling" loading="lazy">
           <div class="gallery-hover">
-            <h4 class="gallery-hover-title">Weddings & Anniversaries</h4>
-            <p class="gallery-hover-desc">Premium buffet setups & coordination</p>
+            <span class="gallery-tag">Events &amp; Venues</span>
+            <h4 class="gallery-hover-title">Weddings &amp; Anniversaries</h4>
+            <p class="gallery-hover-desc">Premium buffet setups &amp; coordination</p>
           </div>
         </div>
 
         <!-- Gallery Item 2 -->
-        <div class="gallery-item" data-src="assets/images/gallery-2.jpg" data-title="Signature Coastal Biriani" data-desc="Authentic, slow-cooked Swahili Biriani platters garnished with fried onions, coriander, and served under royal catering themes.">
-          <img src="assets/images/gallery-2.jpg" alt="Swahili chicken Biriani platter">
+        <div class="gallery-item" tabindex="0" role="button" data-category="culinary" data-action="menu" data-menu-id="rd-2" data-src="assets/images/gallery-2.jpg" data-title="Signature Coastal Biriani" data-desc="Authentic, slow-cooked Swahili Biriani platters garnished with fried onions, coriander, and served under royal catering themes.">
+          <img src="assets/images/gallery-2.jpg" alt="Swahili chicken Biriani platter" loading="lazy">
           <div class="gallery-hover">
+            <span class="gallery-tag">Culinary Art</span>
             <h4 class="gallery-hover-title">Signature Coastal Biriani</h4>
             <p class="gallery-hover-desc">Saffron-infused delicacies</p>
           </div>
         </div>
 
         <!-- Gallery Item 3 -->
-        <div class="gallery-item" data-src="assets/images/gallery-3.jpg" data-title="Luxury Dessert & Pastry Boards" data-desc="Artisanal dessert displays featuring French macarons, customized pastries, fruit boards, and sweet pastries for events.">
-          <img src="assets/images/gallery-3.jpg" alt="Luxury sweet board pastries">
+        <div class="gallery-item" tabindex="0" role="button" data-category="events" data-action="catering" data-src="assets/images/gallery-3.jpg" data-title="Luxury Dessert &amp; Pastry Boards" data-desc="Artisanal dessert displays featuring French macarons, customized pastries, fruit boards, and sweet pastries for events.">
+          <img src="assets/images/gallery-3.jpg" alt="Luxury sweet board pastries" loading="lazy">
           <div class="gallery-hover">
-            <h4 class="gallery-hover-title">Dessert & Pastry Boards</h4>
+            <span class="gallery-tag">Events &amp; Venues</span>
+            <h4 class="gallery-hover-title">Dessert &amp; Pastry Boards</h4>
             <p class="gallery-hover-desc">Handcrafted gourmet sweet selections</p>
           </div>
         </div>
 
         <!-- Gallery Item 4 -->
-        <div class="gallery-item" data-src="assets/images/gallery-4.jpg" data-title="VIP Room Dining Setup" data-desc="Intimate private dining experience on our 1st floor, with fine crystal glasses and polished mahogany settings.">
-          <img src="assets/images/gallery-4.jpg" alt="VIP dining table arrangement">
+        <div class="gallery-item" tabindex="0" role="button" data-category="events" data-action="vip" data-src="assets/images/gallery-4.jpg" data-title="VIP Room Dining Setup" data-desc="Intimate private dining experience on our 1st floor, with fine crystal glasses and polished mahogany settings.">
+          <img src="assets/images/gallery-4.jpg" alt="VIP dining table arrangement" loading="lazy">
           <div class="gallery-hover">
+            <span class="gallery-tag">Events &amp; Venues</span>
             <h4 class="gallery-hover-title">VIP Room Setting</h4>
             <p class="gallery-hover-desc">Private dining rooms in Kizingo</p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 5 -->
+        <div class="gallery-item" tabindex="0" role="button" data-category="culinary" data-action="menu" data-menu-id="bc-1" data-src="assets/images/swahili-breakfast-combo.jpg" data-title="Swahili Breakfast Feast" data-desc="Our famed coastal morning spread featuring fried liver, slow-simmered mutton soup, fluffy chapati, kebabs, viazi karai &amp; spiced tea.">
+          <img src="assets/images/swahili-breakfast-combo.jpg" alt="Swahili Breakfast Combo Platter" loading="lazy">
+          <div class="gallery-hover">
+            <span class="gallery-tag">Culinary Art</span>
+            <h4 class="gallery-hover-title">Swahili Breakfast Feast</h4>
+            <p class="gallery-hover-desc">Mombasa’s finest morning tradition</p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 6 -->
+        <div class="gallery-item" tabindex="0" role="button" data-category="culinary" data-action="menu" data-menu-id="bg-1" data-src="assets/images/royale-burger.jpg" data-title="The Signature Royale Burger" data-desc="Juicy seared beef patty stacked with aged cheddar, caramelized onions, crisp greens, signature Royale sauce, and golden fries.">
+          <img src="assets/images/royale-burger.jpg" alt="Signature Royale Burger with fries" loading="lazy">
+          <div class="gallery-hover">
+            <span class="gallery-tag">Culinary Art</span>
+            <h4 class="gallery-hover-title">Signature Royale Burger</h4>
+            <p class="gallery-hover-desc">Handcrafted gourmet grill</p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 7 -->
+        <div class="gallery-item" tabindex="0" role="button" data-category="culinary" data-action="menu" data-menu-id="pz-6" data-src="assets/images/prawns-supreme-pizza.jpg" data-title="Prawns Supreme Artisan Pizza" data-desc="Fresh coastal prawns, colorful peppers, olives, and rich mozzarella melted over our crisp golden crust.">
+          <img src="assets/images/prawns-supreme-pizza.jpg" alt="Prawns Supreme Pizza" loading="lazy">
+          <div class="gallery-hover">
+            <span class="gallery-tag">Culinary Art</span>
+            <h4 class="gallery-hover-title">Prawns Supreme Pizza</h4>
+            <p class="gallery-hover-desc">Coastal seafood meets artisan crust</p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 8 -->
+        <div class="gallery-item" tabindex="0" role="button" data-category="culinary" data-action="menu" data-menu-id="sb-3" data-src="assets/images/beef-samosa.jpg" data-title="Crispy Hand-Folded Samosas" data-desc="Golden, crisp pastry pockets filled with spiced minced beef and herbs, served fresh with tangy chutney.">
+          <img src="assets/images/beef-samosa.jpg" alt="Golden crispy beef samosas" loading="lazy">
+          <div class="gallery-hover">
+            <span class="gallery-tag">Culinary Art</span>
+            <h4 class="gallery-hover-title">Hand-Folded Samosas</h4>
+            <p class="gallery-hover-desc">Crisp Swahili bite classics</p>
           </div>
         </div>
       </div>
@@ -313,13 +573,16 @@
   </section>
 
   <!-- Full-Screen Lightbox Modal -->
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
-    <button class="lightbox-close" aria-label="Close Lightbox">
-      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-    </button>
-    
-    <button class="lightbox-btn lightbox-btn-prev" aria-label="Previous Image">
-      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image Gallery Lightbox">
+    <div class="lightbox-topbar">
+      <span class="lightbox-counter" id="lightboxCounter">1 / 8</span>
+      <button type="button" class="lightbox-close" aria-label="Close Lightbox">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <button type="button" class="lightbox-btn lightbox-btn-prev" aria-label="Previous Image">
+      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
     </button>
 
     <div class="lightbox-content-wrapper">
@@ -329,56 +592,97 @@
     <div class="lightbox-caption">
       <h4></h4>
       <p></p>
+      <button type="button" class="btn btn-primary lightbox-action-btn" id="lightboxActionBtn">Explore Dish</button>
     </div>
 
-    <button class="lightbox-btn lightbox-btn-next" aria-label="Next Image">
-      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    <div class="lightbox-thumbs" id="lightboxThumbs" aria-label="Gallery thumbnails"></div>
+
+    <button type="button" class="lightbox-btn lightbox-btn-next" aria-label="Next Image">
+      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
     </button>
   </div>
 
   <!-- Testimonials Section -->
-  <section class="testimonials">
+  <section class="testimonials reveal-section" id="testimonials">
     <h2>Client Testimonials</h2>
-    <div class="testimonial-carousel">
-      <div class="testimonial-track">
-        
-        <!-- Slide 1 -->
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <svg class="testimonial-quote-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-            <p class="testimonial-text">"The biriani was exceptional, and the golden buffet setup made our wedding look absolutely royal. Attendee management was flawless."</p>
-            <h4 class="testimonial-author">— Zainab A.</h4>
-          </div>
-        </div>
+    <div class="testimonial-carousel" id="testimonialCarousel">
+      <button type="button" class="testimonial-nav testimonial-prev" id="testimonialPrev" aria-label="Previous testimonial">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
 
-        <!-- Slide 2 -->
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <svg class="testimonial-quote-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-            <p class="testimonial-text">"Private dining in the VIP room felt very intimate and elegant. The staff was attentive without being intrusive."</p>
-            <h4 class="testimonial-author">— Tariq M.</h4>
-          </div>
-        </div>
+      <div class="testimonial-viewport">
+        <div class="testimonial-track">
 
+          <!-- Slide 1 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <svg class="testimonial-quote-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+              <p class="testimonial-text">"The biriani was exceptional, and the golden buffet setup made our wedding look absolutely royal. Attendee management was flawless."</p>
+              <h4 class="testimonial-author">— Zainab A.</h4>
+              <span class="testimonial-context">Wedding Catering • Mombasa</span>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <svg class="testimonial-quote-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+              <p class="testimonial-text">"Private dining in the VIP room felt very intimate and elegant. The staff was attentive without being intrusive."</p>
+              <h4 class="testimonial-author">— Tariq M.</h4>
+              <span class="testimonial-context">1st Floor VIP Room • Executive Lunch</span>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <svg class="testimonial-quote-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+              <p class="testimonial-text">"We hosted a 35-guest bridal shower in the 2nd floor party room — the floral styling, dessert board, and warm service exceeded every expectation."</p>
+              <h4 class="testimonial-author">— Amina K.</h4>
+              <span class="testimonial-context">2nd Floor Celebration Room • Bridal Shower</span>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <svg class="testimonial-quote-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+              <p class="testimonial-text">"Ordered the Swahili Breakfast Combo and Royal Prawn Masala for weekend guests in Kizingo. Everything arrived piping hot and packed beautifully."</p>
+              <h4 class="testimonial-author">— Salim R.</h4>
+              <span class="testimonial-context">Takeaway &amp; Delivery • Kizingo</span>
+            </div>
+          </div>
+
+        </div>
       </div>
-      
+
+      <button type="button" class="testimonial-nav testimonial-next" id="testimonialNext" aria-label="Next testimonial">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
       <!-- Dots Indicator -->
       <div class="testimonial-dots">
-        <button class="testimonial-dot active" aria-label="Go to slide 1"></button>
-        <button class="testimonial-dot" aria-label="Go to slide 2"></button>
+        <button type="button" class="testimonial-dot active" aria-label="Go to testimonial 1"></button>
+        <button type="button" class="testimonial-dot" aria-label="Go to testimonial 2"></button>
+        <button type="button" class="testimonial-dot" aria-label="Go to testimonial 3"></button>
+        <button type="button" class="testimonial-dot" aria-label="Go to testimonial 4"></button>
       </div>
     </div>
   </section>
 
   <!-- Find Us & Map Wayfinding Section -->
-  <section class="find-us" id="find-us">
+  <section class="find-us reveal-section" id="find-us">
     <div class="find-us-container">
-      
+
       <!-- Contact Details -->
       <div class="find-us-info">
         <div class="badge-est">Visit Chef Royale</div>
-        <h2 style="text-align: left; padding: 0; margin-bottom: 0.5rem;">Directions & Contacts</h2>
-        
+        <h2 style="text-align: left; padding: 0; margin-bottom: 0.5rem;">Directions &amp; Contacts</h2>
+
         <div class="contact-card">
           <!-- Item 1: Location -->
           <div class="contact-item">
@@ -386,13 +690,26 @@
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
             </div>
             <div class="contact-text">
-              <h4>Address & Wayfinding</h4>
+              <div class="contact-row-head">
+                <h4>Address &amp; Wayfinding</h4>
+                <button type="button" class="btn-copy-chip" data-copy="Sajjad Rashid Road, Kizingo, Mombasa (Near Loreto School — second right corner)" data-label="Address">Copy Address</button>
+              </div>
               <p>Sajjad Rashid Road, Kizingo, Mombasa</p>
               <p style="font-size: 0.9rem; margin-top: 0.2rem; color: var(--gold-dark); font-weight: 600;">(Near Loreto School — second right corner)</p>
-              <span class="parking-badge">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-                Private Guest Parking Available
-              </span>
+              <div class="wayfinding-steps">
+                <span><strong>1.</strong> Approach Loreto Convent Kizingo</span>
+                <span><strong>2.</strong> Take the 2nd right turn onto Sajjad Rashid Rd</span>
+                <span><strong>3.</strong> Private guest parking inside</span>
+              </div>
+              <div class="contact-action-row">
+                <span class="parking-badge">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                  Private Guest Parking
+                </span>
+                <a href="https://www.google.com/maps/search/?api=1&query=Loreto+Convent+Mombasa+Kizingo" target="_blank" rel="noopener noreferrer" class="btn-directions-link">
+                  Open in Google Maps ↗
+                </a>
+              </div>
             </div>
           </div>
 
@@ -402,9 +719,12 @@
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
             </div>
             <div class="contact-text">
-              <h4>Event Bookings & Catering Line</h4>
+              <div class="contact-row-head">
+                <h4>Event Bookings &amp; Catering Line</h4>
+                <button type="button" class="btn-copy-chip" data-copy="+254722736345" data-label="Events number">Copy</button>
+              </div>
               <p><a href="tel:+254722736345">+254 722 736 345</a></p>
-              <p style="font-size: 0.85rem; color: var(--text-muted);">(Calls & WhatsApp booking inquiries)</p>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">(Calls &amp; WhatsApp booking inquiries)</p>
             </div>
           </div>
 
@@ -414,8 +734,12 @@
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
             </div>
             <div class="contact-text">
-              <h4>Takeaway & Delivery Lines</h4>
+              <div class="contact-row-head">
+                <h4>Takeaway &amp; Delivery Lines</h4>
+                <button type="button" class="btn-copy-chip" data-copy="+254718900400" data-label="Delivery number">Copy</button>
+              </div>
               <p><a href="tel:+254738900400">+254 738 900 400</a> / <a href="tel:+254718900400">+254 718 900 400</a></p>
+              <p style="font-size: 0.85rem; color: var(--text-muted);" id="contactHoursNote">Open Daily: 8:00 AM – 10:00 PM • Fresh Prep: 15–30 mins</p>
             </div>
           </div>
         </div>
@@ -423,12 +747,11 @@
 
       <!-- Map Element -->
       <div class="map-wrapper">
-        <!-- Custom Dark Styled Google Map Embed focused on Loreto School Kizingo area -->
-        <iframe 
+        <iframe
           title="Chef Royale Location Map"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.6644265851897!2d39.6738927!3d-4.0682223!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x184012e5ab8a4ea9%3A0x6739bbd4726a422!2sLoreto%20Convent%20Mombasa!5e0!3m2!1sen!2ske!4v1690000000000!5m2!1sen!2ske" 
-          allowfullscreen="" 
-          loading="lazy" 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.6644265851897!2d39.6738927!3d-4.0682223!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x184012e5ab8a4ea9%3A0x6739bbd4726a422!2sLoreto%20Convent%20Mombasa!5e0!3m2!1sen!2ske!4v1690000000000!5m2!1sen!2ske"
+          allowfullscreen=""
+          loading="lazy"
           referrerpolicy="no-referrer-when-downgrade">
         </iframe>
       </div>
@@ -436,10 +759,51 @@
     </div>
   </section>
 
+  <!-- Dish Quick View & Customizer Modal -->
+  <div class="dish-modal-overlay" id="dishModalOverlay"></div>
+  <div class="dish-modal" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle" aria-hidden="true">
+    <button type="button" class="dish-modal-close" id="dishModalClose" aria-label="Close dish details">&times;</button>
+    <div class="dish-modal-grid">
+      <div class="dish-modal-media">
+        <img src="" alt="" id="dishModalImg" class="dish-modal-img">
+        <div class="dish-modal-badges" id="dishModalBadges"></div>
+      </div>
+      <div class="dish-modal-body">
+        <span class="dish-modal-cat" id="dishModalCategory"></span>
+        <h3 class="dish-modal-title" id="dishModalTitle"></h3>
+        <div class="dish-modal-price-row">
+          <strong class="dish-modal-price" id="dishModalPrice">KES 0</strong>
+          <span class="dish-modal-prep">Prep: 15–30 mins</span>
+        </div>
+        <p class="dish-modal-desc" id="dishModalDesc"></p>
+
+        <!-- Dynamic Customizer Options -->
+        <div class="dish-options-container" id="dishOptionsContainer"></div>
+
+        <!-- Per-item Special Note -->
+        <div class="dish-note-group">
+          <label for="dishItemNote">Kitchen Note (optional)</label>
+          <input type="text" id="dishItemNote" class="dish-note-input" placeholder="e.g. Mild spice, extra sauce, no onions...">
+        </div>
+
+        <div class="dish-modal-footer">
+          <div class="qty-control qty-control-lg">
+            <button type="button" class="qty-btn" id="dishModalDec" aria-label="Decrease quantity">—</button>
+            <span class="qty-val" id="dishModalQty">1</span>
+            <button type="button" class="qty-btn" id="dishModalInc" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="btn btn-primary dish-modal-add-btn" id="dishModalAddBtn">
+            Add to Order — KES 0
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Sticky Bottom Floating Cart Action Bar -->
-  <div class="floating-cart-bar" id="floatingCartBar">
+  <div class="floating-cart-bar" id="floatingCartBar" aria-live="polite">
     <div class="cart-bar-container">
-      <div class="cart-bar-info" id="cartBarTrigger">
+      <div class="cart-bar-info" id="cartBarTrigger" role="button" tabindex="0" aria-label="Open order summary">
         <div class="cart-icon-wrapper">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
           <span class="cart-badge" id="cartBadge">0</span>
@@ -449,8 +813,8 @@
           <div class="cart-summary-sub" id="cartTotalCount">0 items selected</div>
         </div>
       </div>
-      
-      <button class="btn btn-primary btn-view-cart" id="btnOpenCart">
+
+      <button type="button" class="btn btn-primary btn-view-cart" id="btnOpenCart">
         <span>View Order</span>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
@@ -459,23 +823,44 @@
 
   <!-- Interactive Cart Drawer Modal -->
   <div class="cart-modal-overlay" id="cartModalOverlay"></div>
-  <div class="cart-modal-drawer" id="cartModalDrawer">
+  <div class="cart-modal-drawer" id="cartModalDrawer" role="dialog" aria-modal="true" aria-label="Your Order Summary" aria-hidden="true">
     <div class="cart-modal-header">
       <div class="cart-modal-header-titles">
         <h3>Your Order 🍲</h3>
-        <p>Chef Royale Kizingo • Prep: 15–30 Mins</p>
+        <p>Kizingo • Prep: 15–30 mins</p>
       </div>
-      <button class="cart-modal-close" id="btnCloseCart" aria-label="Close Order Summary">&times;</button>
+      <div class="cart-header-actions">
+        <button type="button" class="btn-clear-cart" id="btnClearCart" aria-label="Clear all items">Clear</button>
+        <button type="button" class="cart-modal-close" id="btnCloseCart" aria-label="Close Order Summary">&times;</button>
+      </div>
     </div>
 
     <div class="cart-modal-body">
+      <!-- Service Mode Switcher -->
+      <div class="cart-service-modes" role="radiogroup" aria-label="Order fulfillment method">
+        <button type="button" class="service-mode-btn active" data-mode="Delivery">🛵 Delivery</button>
+        <button type="button" class="service-mode-btn" data-mode="Takeaway / Pickup">🛍️ Pickup</button>
+        <button type="button" class="service-mode-btn" data-mode="Dine-In Pre-Order">🍽️ Dine-In</button>
+      </div>
+
+      <div class="cart-customer-fields">
+        <input type="text" id="cartCustomerName" class="cart-mini-input" placeholder="Your Name (optional)" aria-label="Your Name">
+        <input type="text" id="cartCustomerLocation" class="cart-mini-input" placeholder="Delivery area in Mombasa (e.g. Kizingo, Nyali)" aria-label="Delivery area or pickup time">
+      </div>
+
       <div class="cart-modal-items" id="cartModalItems">
         <!-- Dynamic items rendered here -->
       </div>
 
+      <!-- Smart Pairings Upsell Strip -->
+      <div class="cart-upsell-section" id="cartUpsellSection">
+        <span class="cart-upsell-label">Complete Your Meal — Quick Add</span>
+        <div class="cart-upsell-list" id="cartUpsellList"></div>
+      </div>
+
       <div class="cart-special-notes-wrapper">
         <label for="cartNotesInput">Special Instructions / Preferences (optional)</label>
-        <textarea id="cartNotesInput" placeholder="e.g. Extra chilli, mild spice, pickup time, etc."></textarea>
+        <textarea id="cartNotesInput" placeholder="e.g. Extra chilli, mild spice, preferred pickup time..."></textarea>
       </div>
     </div>
 
@@ -484,30 +869,43 @@
         <span>Total Amount</span>
         <strong id="cartModalSubtotal">KES 0</strong>
       </div>
-      <a href="#" target="_blank" class="btn btn-primary btn-whatsapp-checkout" id="btnCartWhatsAppCheckout">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-        Send Order via WhatsApp
-      </a>
+      <div class="cart-checkout-actions">
+        <button type="button" class="btn btn-secondary btn-copy-order" id="btnCopyCartOrder" title="Copy itemized order">
+          Copy
+        </button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-whatsapp-checkout" id="btnCartWhatsAppCheckout">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          Send Order via WhatsApp
+        </a>
+      </div>
     </div>
   </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Scroll back to top" title="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Footer Section -->
   <footer>
     <div class="footer-container">
       <div class="footer-grid">
-        
+
         <!-- Brand Info -->
         <div class="footer-brand">
           <img src="assets/images/logo.svg" alt="Chef Royale Logo" class="footer-logo">
           <p class="footer-desc">Chef Royale Caterers crafts memorable event experiences and serves authentic coastal and grilled specialties with royal hospitality in Kizingo, Mombasa.</p>
           <div class="footer-socials">
-            <a href="https://instagram.com" target="_blank" class="social-link" aria-label="Instagram">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
             </a>
-            <a href="https://tiktok.com" target="_blank" class="social-link" aria-label="TikTok">
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
             </a>
-            <a href="https://facebook.com" target="_blank" class="social-link" aria-label="Facebook">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
             </a>
           </div>
@@ -517,10 +915,11 @@
         <div class="footer-col">
           <h4>Navigation</h4>
           <ul class="footer-links">
-            <li><a href="#">Home</a></li>
+            <li><a href="#home">Home</a></li>
             <li><a href="#about">About Us</a></li>
-            <li><a href="#catering">Events & Catering</a></li>
+            <li><a href="#catering">Events &amp; Catering</a></li>
             <li><a href="#restaurant">Restaurant Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
             <li><a href="#find-us">Directions</a></li>
           </ul>
         </div>
@@ -542,7 +941,7 @@
           <ul class="footer-links" style="font-size: 0.95rem;">
             <li>Catering Booking:<br><a href="tel:+254722736345" style="color: var(--gold-light); font-weight: 600;">+254 722 736 345</a></li>
             <li>Takeaway &amp; Delivery:<br><a href="tel:+254718900400" style="color: var(--gold-light); font-weight: 600;">+254 718 900 400</a><br><a href="tel:+254738900400" style="color: var(--gold-light); font-weight: 600;">+254 738 900 400</a></li>
-            <li style="margin-top:0.8rem;">Website:<br><a href="https://chefroyale.co.ke" target="_blank" style="color: var(--gold-light); font-weight: 600;">chefroyale.co.ke</a></li>
+            <li style="margin-top:0.8rem;">Website:<br><a href="https://chefroyale.co.ke" target="_blank" rel="noopener noreferrer" style="color: var(--gold-light); font-weight: 600;">chefroyale.co.ke</a></li>
           </ul>
         </div>
 
@@ -553,7 +952,7 @@
           <p>&copy; 2026 Chef Royale Caterers. All rights reserved.</p>
           <p style="margin-top: 0.25rem;">Website designed by <a href="https://carley505.github.io/callistus-portfolio-website/" target="_blank" rel="noopener noreferrer" style="color: var(--gold-light); text-decoration: underline;">Callistus Ngeywa</a></p>
         </div>
-        <p>Luxury Event Catering & hospitality • Established 2016 • Mombasa, Kenya</p>
+        <p>Luxury Event Catering &amp; hospitality • Established 2016 • Mombasa, Kenya</p>
       </div>
     </div>
   </footer>
